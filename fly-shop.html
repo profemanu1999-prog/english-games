@@ -38,12 +38,15 @@
   .game-card {
     appearance: none; text-align: left; background: #fff; border: 1px solid var(--edge);
     border-radius: 14px; cursor: pointer; padding: 12px 14px; font: inherit; min-height: 76px;
-    display: grid; grid-template-columns: 42px 1fr; column-gap: 12px; align-items: center;
+    display: grid; grid-template-columns: 42px 1fr 26px; column-gap: 12px; align-items: center;
   }
   .game-card:hover { border-color: var(--brand); }
+  .game-card.done { border-color: #a9d8b8; }
   .game-card .ge { font-size: 28px; grid-row: span 2; }
   .game-card .gt { font-weight: 700; font-size: 15px; }
   .game-card .gg { color: var(--brand); font-weight: 600; font-size: 12px; }
+  .game-card .tick { grid-row: span 2; font-size: 20px; color: var(--ok); font-weight: 700; }
+  .congrats { background: var(--ok-bg); border: 1px solid var(--ok); color: var(--ok); border-radius: 12px; font-weight: 700; padding: 12px 16px; margin-top: 16px; }
   .back { margin: 16px 0 0; }
   .back a { color: var(--muted); font-size: 14px; text-decoration: none; }
   .back a:hover { color: var(--brand); }
@@ -118,10 +121,12 @@
   <section id="screen-hub" class="card center">
     <div class="chips"><span class="chip" id="chip-level"></span><span class="chip" id="chip-count"></span></div>
     <h1>Fly &amp; Shop</h1>
-    <p class="sub">Thirteen mini-games about air travel and shopping. Play them in any
+    <p class="sub">Eight mini-games about air travel and shopping. Play them in any
       order — collect three stars in every game!</p>
+    <div id="hub-congrats" class="congrats" hidden>🎉 Congratulations! You completed all eight games! 🎊</div>
     <div class="games-grid" id="games"></div>
-    <p class="back"><a href="index.html">← English Escape Rooms</a></p>
+    <p class="sub" id="hub-progress" style="margin-top:16px"></p>
+    <p class="back"><a href="index.html">← English Escape Rooms</a> · <a href="#" id="link-reset">↺ Reset progress</a></p>
   </section>
 
   <!-- ============ GAME SCREEN ============ -->
@@ -170,7 +175,7 @@ const CONFIG = {
   title: "Fly & Shop",
   level: "A1–A2",          // average CEFR level — molds difficulty
   delayMs: 700,            // pause between items
-  speechRate: 0.85,        // slower TTS pace for A1–A2
+  speechRate: 0.75,        // slow TTS pace for A1–A2 listening
 };
 
 /* ============================================================
@@ -214,31 +219,6 @@ const GAMES = [
     sortLabels: ["🥤 You eat or drink it", "👕 You wear it"],
   },
   {
-    name: "Polite, Please", emoji: "🙏", type: "quiz",
-    objective: "Making and responding to requests — polite requests",
-    story: "People ask you for things, and you ask for things too. Choose the polite way!",
-    items: [
-      { prompt: "You ask the flight attendant for water. What do you say?",
-        options: ["Could I have some water, please?", "Give me water now!", "Water!"],
-        answer: "Could I have some water, please?", explain: "Could I…, please? = a polite request." },
-      { prompt: "The agent says: “Could I see your passport, please?” — You:",
-        options: ["Of course. Here you are.", "No, thank you.", "Find it yourself."],
-        answer: "Of course. Here you are.", explain: "Of course. Here you are. = a polite yes." },
-      { prompt: "Your friend asks: “Can you hold my bag, please?” — You:",
-        options: ["Sure, no problem!", "I don't know.", "My hands are tired."],
-        answer: "Sure, no problem!", explain: "Sure, no problem! = a friendly yes." },
-      { prompt: "You want the window seat. Ask the agent politely.",
-        options: ["Could I have a window seat, please?", "Window seat — now!", "I sit there, OK?"],
-        answer: "Could I have a window seat, please?", explain: "Could I…, please? = a polite request." },
-      { prompt: "The shop assistant asks: “Can I help you?” — You:",
-        options: ["Yes, please. Could I see this bag?", "No English, sorry.", "Help yourself."],
-        answer: "Yes, please. Could I see this bag?", explain: "Yes, please + your request = polite." },
-      { prompt: "Your luggage is very heavy. Ask a friendly passenger for help.",
-        options: ["Could you help me with my bag, please?", "Carry this!", "Help! Help!"],
-        answer: "Could you help me with my bag, please?", explain: "Could you…, please? = a polite request for help." },
-    ],
-  },
-  {
     name: "Fix the Mix-Up", emoji: "🤔", type: "quiz",
     objective: "Identifying and managing misunderstandings",
     story: "Small problems happen at the airport and in shops. Say the problem politely!",
@@ -258,48 +238,6 @@ const GAMES = [
       { prompt: "A man picks up your bag — the bags look the same! What do you say?",
         options: ["Sorry, I think you have my bag. Mine is red inside.", "Stop! Thief!", "Give me that bag!"],
         answer: "Sorry, I think you have my bag. Mine is red inside.", explain: "Sorry, I think… + the difference = polite and clear." },
-    ],
-  },
-  {
-    name: "Thank You!", emoji: "🌟", type: "match",
-    objective: "Thanking people and responding to thanks",
-    story: "Match each “thank you” with the best answer — tap a phrase, then tap its response.",
-    pairs: [
-      { emoji: "🙏", text: "Thank you so much!" },
-      { emoji: "😊", text: "Thanks a lot!" },
-      { emoji: "🌸", text: "That's very kind of you." },
-      { emoji: "🤝", text: "Thanks for your help!" },
-      { emoji: "🎫", text: "Thank you for the seat." },
-      { emoji: "⏳", text: "Thanks for waiting!" },
-    ],
-    pairs2: [
-      { text: "You're very welcome." },
-      { text: "My pleasure." },
-      { text: "Don't mention it." },
-      { text: "Anytime!" },
-      { text: "I'm glad you like it." },
-      { text: "No problem at all." },
-    ],
-  },
-  {
-    name: "I'm Sorry", emoji: "😔", type: "match",
-    objective: "Apologizing and responding to apologies",
-    story: "Match each “sorry” with the kind answer — tap a phrase, then tap its response.",
-    pairs: [
-      { emoji: "⏰", text: "I'm so sorry I'm late." },
-      { emoji: "☕", text: "Sorry about your coffee!" },
-      { emoji: "🧳", text: "I'm sorry — it's my mistake." },
-      { emoji: "🎫", text: "Sorry, we can't change the ticket." },
-      { emoji: "🚶", text: "Oh no, I'm so sorry! (you step on someone's foot)" },
-      { emoji: "✈️", text: "I'm really sorry about the delay." },
-    ],
-    pairs2: [
-      { text: "That's OK. Don't worry." },
-      { text: "No problem. It happens." },
-      { text: "It's fine, really." },
-      { text: "I understand. Thanks anyway." },
-      { text: "Ouch! … It's OK, be careful!" },
-      { text: "That's all right. It's not your fault." },
     ],
   },
   {
@@ -353,28 +291,6 @@ const GAMES = [
     ],
   },
   {
-    name: "Say It Again", emoji: "🔁", type: "quiz",
-    objective: "Asking someone to repeat — listening",
-    story: "Listen carefully to the radio — you can press the button to hear each message again.",
-    items: [
-      { speak: "The boarding time is eight thirty, at gate B five.", prompt: "You didn't catch it. What do you say?",
-        options: ["Sorry, could you repeat that, please?", "Say it again!", "I don't listen."],
-        answer: "Sorry, could you repeat that, please?", explain: "Could you repeat that, please? = polite." },
-      { speak: "Did you say gate B five, or D five?", prompt: "You are not sure. Ask a checking question.",
-        options: ["Sorry — B five, or D five?", "OK, thanks, goodbye!", "Yes, please."],
-        answer: "Sorry — B five, or D five?", explain: "Repeat the two options — that checks the information." },
-      { speak: "The soup is five euros, and the bread is free.", prompt: "What did the waiter say about the bread?",
-        options: ["The bread is free.", "The bread is five euros.", "The bread is not ready."],
-        answer: "The bread is free." },
-      { speak: "My name is Brown. B, R, O, W, N.", prompt: "What is the name?",
-        options: ["Brown", "Crown", "Brawn"],
-        answer: "Brown" },
-      { speak: "Excuse me? I didn't understand the price.", prompt: "What does the woman want?",
-        options: ["The price again, please.", "A new price.", "A discount."],
-        answer: "The price again, please." },
-    ],
-  },
-  {
     name: "Spell Your Name", emoji: "🔤", type: "spell",
     objective: "Spelling names — listening and writing",
     story: "The gate agent asks for your name. Listen to the letters and type the name — press Check!",
@@ -422,19 +338,6 @@ const GAMES = [
         answer: "Books, bags and water" },
     ],
   },
-  {
-    name: "The Review", emoji: "⭐", type: "order",
-    objective: "Describing products and writing product reviews",
-    story: "You bought the bag, the phone and the shoes! Write your review — build the sentences word by word!",
-    items: [
-      { target: ["The", "bag", "is", "strong", "and", "cheap"] },
-      { target: ["This", "phone", "is", "very", "easy", "to", "use"] },
-      { target: ["The", "shoes", "are", "comfortable", "but", "expensive"] },
-      { target: ["I", "use", "it", "every", "day"] },
-      { target: ["I", "really", "like", "this", "jacket"] },
-      { target: ["It", "is", "a", "great", "product"] },
-    ],
-  },
 ];
 
 /* ============================================================
@@ -455,6 +358,11 @@ const PRAISE = ["Well done!", "Nice!", "Correct!", "Great!", "Perfect!"];
 const TTS = ("speechSynthesis" in window);
 
 const game = () => GAMES[state.gameIndex];
+
+/* progress (✓ marks), saved in the browser's localStorage */
+const DONE_KEY = "flyshop-done-v1";
+let doneSet = new Set();
+try { doneSet = new Set(JSON.parse(localStorage.getItem(DONE_KEY) || "[]")); } catch (e) { /* fresh start */ }
 
 let state = null;
 let locked = true;
@@ -503,16 +411,20 @@ function addReview(label, detail) {
 /* ---- hub ---- */
 function renderHub() {
   $("games").innerHTML = GAMES.map((g, i) =>
-    '<button type="button" class="game-card" data-i="' + i + '">' +
+    '<button type="button" class="game-card' + (doneSet.has(i) ? " done" : "") + '" data-i="' + i + '">' +
     '<span class="ge">' + g.emoji + '</span>' +
     '<span class="gt">' + g.name + '</span>' +
     '<span class="gg">Game ' + (i + 1) + ' · ' + g.objective + '</span>' +
+    '<span class="tick">' + (doneSet.has(i) ? "✓" : "") + '</span>' +
     "</button>").join("");
   $("games").querySelectorAll(".game-card").forEach((b) =>
     b.addEventListener("click", () => startGame(+b.dataset.i)));
+  $("hub-progress").textContent = "Completed: " + doneSet.size + " of " + GAMES.length;
+  $("hub-congrats").hidden = doneSet.size < GAMES.length;
 }
 function backToHub() {
   document.title = CONFIG.title + " · English mini-games";
+  renderHub();
   show("hub");
 }
 
@@ -864,9 +776,21 @@ function showEnd() {
   const m = state.mistakes;
   const stars = m === 0 ? 3 : m <= 2 ? 2 : m <= 5 ? 1 : 0;
   $("stars").textContent = "\u2605\u2605\u2605".slice(0, stars) + "\u2606\u2606\u2606".slice(0, 3 - stars);
-  $("end-title").textContent = g.emoji + " " + g.name + " — complete!";
-  $("end-score").textContent =
-    "You made " + m + (m === 1 ? " mistake." : " mistakes.") + " " + g.objective + ".";
+  // remember progress (✓ marks on the hub)
+  try {
+    doneSet.add(state.gameIndex);
+    localStorage.setItem(DONE_KEY, JSON.stringify(Array.from(doneSet)));
+  } catch (e) { /* storage unavailable — progress just won't persist */ }
+  if (doneSet.size === GAMES.length) {
+    $("end-title").textContent = "🎉 Congratulations!";
+    $("end-score").textContent = "You finished all " + GAMES.length + " games — amazing work! 🎊";
+  } else {
+    const left = GAMES.length - doneSet.size;
+    $("end-title").textContent = g.emoji + " " + g.name + " — complete!";
+    $("end-score").textContent =
+      "You made " + m + (m === 1 ? " mistake." : " mistakes.") + " " + g.objective + "." +
+      " Only " + left + " game" + (left === 1 ? "" : "s") + " to go!";
+  }
 
   $("miss-box").hidden = state.review.length === 0;
   const list = $("end-misses");
@@ -898,6 +822,13 @@ function init() {
   });
   $("link-back-game").addEventListener("click", (e) => { e.preventDefault(); backToHub(); });
   $("link-back-end").addEventListener("click", (e) => { e.preventDefault(); backToHub(); });
+  $("link-reset").addEventListener("click", (e) => {
+    e.preventDefault();
+    if (doneSet.size > 0 && !confirm("Reset your progress? All ✓ marks will be cleared.")) return;
+    doneSet = new Set();
+    try { localStorage.removeItem(DONE_KEY); } catch (err) { /* ignore */ }
+    renderHub();
+  });
   renderHub();
   initVoice();
   // direct link: fly-shop.html#5 starts Game 5 immediately

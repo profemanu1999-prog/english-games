@@ -40,32 +40,33 @@ answer is revealed ✓ only after a second miss. No timers, no fail states.
 
 **https://profemanu1999-prog.github.io/english-games/fly-shop.html**
 
-Thirteen short games, one per learning objective — play them in any order
-and collect three stars (3★ = a perfect game) in every one. Shared by all
+Eight short games, one per learning objective — play them in any order and
+collect three stars (3★ = a perfect game) in every one. Shared by all
 groups; each game has a direct link so a teacher can assign one per group.
 
 | # | Game | Objective | Mechanic |
 | - | ---- | --------- | -------- |
 | 1 | ✈️ Air Travel Words | Air travel vocabulary | Matching |
 | 2 | 🛍️ The Shopping Bag | Shopping vocabulary | Word sort |
-| 3 | 🙏 Polite, Please | Making & responding to requests | Quiz |
-| 4 | 🤔 Fix the Mix-Up | Managing misunderstandings | Quiz |
-| 5 | 🌟 Thank You! | Thanking & responding | Matching |
-| 6 | 😔 I'm Sorry | Apologizing & responding | Matching |
-| 7 | 💭 I Want / I'd Like | Wants and preferences | Quiz |
-| 8 | ❓ Question Time | who / what / when / where / why / how | Quiz |
-| 9 | 🔁 Say It Again | Asking someone to repeat | Audio quiz |
-| 10 | 🔤 Spell Your Name | Spelling names | Listen & type |
-| 11 | 🧱 Build the Sentence | Simple statement structures | Word order |
-| 12 | 📢 The Announcement | Key information in short audio | Audio quiz |
-| 13 | ⭐ The Review | Describing products & reviews | Word order |
+| 3 | 🤔 Fix the Mix-Up | Managing misunderstandings | Quiz |
+| 4 | 💭 I Want / I'd Like | Wants and preferences | Quiz |
+| 5 | ❓ Question Time | who / what / when / where / why / how | Quiz |
+| 6 | 🔤 Spell Your Name | Spelling names | Listen & type |
+| 7 | 🧱 Build the Sentence | Simple statement structures | Word order |
+| 8 | 📢 The Announcement | Key information in short audio | Audio quiz |
 
-Direct links: `fly-shop.html#10` starts Game 10, and so on (`#1`–`#13`).
+**Progress tracking:** finished games get a green ✓ on the hub and the
+count is saved in the browser (it survives reloading). Each end screen
+shows how many games are left, and completing all eight shows a
+**congratulations** message and a banner on the hub. A small
+"↺ Reset progress" link clears everything (with a confirmation).
 
-A1–A2 difficulty: 3 options per question, short sentences, slower speech
-(rate 0.85), emoji support, no timers. Quizzes keep the mastery retry rule.
-The listening games use the browser's built-in text-to-speech; if a device
-has no speech voices, the audio is shown as text instead.
+Direct links: `fly-shop.html#6` starts Game 6, and so on (`#1`–`#8`).
+
+A1–A2 difficulty: 3 options per question, short sentences, **slow speech**
+(rate 0.75), emoji support, no timers. Quizzes keep the mastery retry
+rule. The listening games use the browser's built-in text-to-speech; if a
+device has no speech voices, the audio is shown as text instead.
 
 ## Edit the content
 

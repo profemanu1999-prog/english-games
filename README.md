@@ -1,22 +1,19 @@
-# English Escape Rooms 🚁
+# English Games 🎮
 
-**Eight escape rooms for A2–B1 learners — one per class group.** Every group
-plays the same challenges and learning objectives through a *different travel
-story*: a single self-contained HTML file with no dependencies. A friend gets
-hurt on an adventure, and only English can save the day — solve every room,
-collect the letters, and enter the rescue code.
+Two series of English learning games, hosted on GitHub Pages:
 
-## Play
-
-Open `index.html` in any browser, or visit the published site:
+- **English Escape Rooms** (A2–B1) — eight rescue adventures, one per class group.
+- **Fly & Shop mini-games** (A1–A2) — thirteen small games about air travel and shopping.
 
 **https://profemanu1999-prog.github.io/english-games/**
 
-The start page is a **lobby** where each group picks their adventure.
+## Series 1: English Escape Rooms (A2–B1)
+
+A friend gets hurt on an adventure, and only English can save the day — solve
+every room, collect the letters, and enter the rescue code. The start page is
+a **lobby** where each group picks their adventure.
 
 ### Direct links for each group
-
-Share these so students land straight in their own escape room:
 
 | Group | Link suffix | Adventure | Friend | Code word |
 | ----- | ----------- | --------- | ------ | --------- |
@@ -29,47 +26,54 @@ Share these so students land straight in their own escape room:
 | 7 | `/#7` | 🛶 The River Rapids | Diego | CURRENT |
 | 8 | `/#8` | 🐘 The Safari Rescue | Amara | RANGERS |
 
-Example: `https://profemanu1999-prog.github.io/english-games/#5` starts
-Group 5's adventure immediately (`#group-5` also works).
+Every story has the same eight rooms and objectives: packing (word sort),
+distances and locations (quiz), past-tense reporting (fill-in-the-blank),
+health conditions (matching), should/must/need to, suggestions, listening
+with 🔊 replay, and a final code puzzle.
 
-Sound: the listening room uses the browser's built-in text-to-speech. If a
-device has no speech voices, the radio messages are shown as text instead.
+**Quiz rooms use a mastery rule:** wrong picks are marked ✗, stay
+eliminated, and come back in a retry round ("⚠️ You made some mistakes!") —
+the room only opens when every question is answered correctly. The correct
+answer is revealed ✓ only after a second miss. No timers, no fail states.
 
-## Rooms & learning objectives (identical in every story)
+## Series 2: Fly & Shop mini-games (A1–A2)
 
-| Room | Objective | Mechanic |
-| ---- | --------- | -------- |
-| 🎒 Pack Your Bag | Travel, adventure activities, packing essentials | Word sort (take / leave) |
-| 🧭 Finding the Way | Distances and specific locations | Multiple-choice quiz |
-| 🚑 What Happened? | Reporting events — past tense | Fill-in-the-blank with word bank |
-| 🤕 What's Wrong? | Health conditions and injuries | Matching pairs |
-| 💊 Get Help | Advisability, necessity, obligation (should / must / need to) | Multiple-choice quiz |
-| 🗣️ Make a Plan | Asking for and responding to suggestions | Choose the best reply |
-| 🔊 Say That Again | Listening and requesting repetition | Audio quiz (🔊 replay) |
-| 🚁 The Rescue Code | Final puzzle | Unscramble the collected letters |
+**https://profemanu1999-prog.github.io/english-games/fly-shop.html**
 
-Each room awards one letter; together they spell that story's code word.
+Thirteen short games, one per learning objective — play them in any order
+and collect three stars (3★ = a perfect game) in every one. Shared by all
+groups; each game has a direct link so a teacher can assign one per group.
 
-**Quiz rooms use a mastery rule:** a wrong pick is marked with ✗ and that
-question comes back in a **retry round** ("⚠️ You made some mistakes!") — the
-room only opens when every question is finally answered correctly. Wrong
-picks **stay eliminated**: when a question returns, its rejected options are
-still ✗-marked and unclickable, so the same answer can't be chosen twice.
-The correct answer stays hidden on the first miss (so the retry is a real
-second chance) and is revealed ✓ after a second miss, to be tapped to
-continue. Mistakes are also collected into a "words & phrases to review"
-list on the final screen. No timers, no fail states.
+| # | Game | Objective | Mechanic |
+| - | ---- | --------- | -------- |
+| 1 | ✈️ Air Travel Words | Air travel vocabulary | Matching |
+| 2 | 🛍️ The Shopping Bag | Shopping vocabulary | Word sort |
+| 3 | 🙏 Polite, Please | Making & responding to requests | Quiz |
+| 4 | 🤔 Fix the Mix-Up | Managing misunderstandings | Quiz |
+| 5 | 🌟 Thank You! | Thanking & responding | Matching |
+| 6 | 😔 I'm Sorry | Apologizing & responding | Matching |
+| 7 | 💭 I Want / I'd Like | Wants and preferences | Quiz |
+| 8 | ❓ Question Time | who / what / when / where / why / how | Quiz |
+| 9 | 🔁 Say It Again | Asking someone to repeat | Audio quiz |
+| 10 | 🔤 Spell Your Name | Spelling names | Listen & type |
+| 11 | 🧱 Build the Sentence | Simple statement structures | Word order |
+| 12 | 📢 The Announcement | Key information in short audio | Audio quiz |
+| 13 | ⭐ The Review | Describing products & reviews | Word order |
+
+Direct links: `fly-shop.html#10` starts Game 10, and so on (`#1`–`#13`).
+
+A1–A2 difficulty: 3 options per question, short sentences, slower speech
+(rate 0.85), emoji support, no timers. Quizzes keep the mastery retry rule.
+The listening games use the browser's built-in text-to-speech; if a device
+has no speech voices, the audio is shown as text instead.
 
 ## Edit the content
 
-Open `index.html` and find the two marked blocks near the top of the script:
-
-- `CONFIG` — title, level, pacing, speech rate.
-- `STORIES` — the eight adventures. Each entry has the story (friend,
-  setting, accident, rescuer, code word) and its eight rooms. Change
-  vocabulary, sentences or story text freely — the engine adapts. To add a
-  ninth group, copy a story block, change `name`, `group`, `codeWord` and
-  the content; the lobby and direct links update automatically.
+- `index.html` (escape rooms) — `CONFIG` and the `STORIES` array hold every
+  adventure and room. Copy a story block for a new group.
+- `fly-shop.html` (mini-games) — `CONFIG` and the `GAMES` array hold the
+  thirteen games. Copy a game block for a new one; the hub and direct links
+  update automatically.
 
 ## Publish updates
 
